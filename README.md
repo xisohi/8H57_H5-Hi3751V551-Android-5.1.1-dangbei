@@ -77,3 +77,12 @@ init 服务 `boot-shell /system/bin/hisi_boot_shell.sh`（`user root/group root/
 - 当贝桌面：`com.dangbei.tvlauncher`（主 Activity `com.dangbei.tvlauncher.IndexActivity`）
 - 原厂桌面：`com.tianci.movieplatform`；信号源界面：`com.tianci.tv`
 - 当贝市场：`com.dangbeimarket`；影视：`com.github.tvbox.osc.xhystv`
+- 白名单管家：`com.coocaa.guard`（把第三方包名加进固件安装器读取的名单；不在名单内的 App 安装/升级会被拦）
+  - 来源：GitHub `xisohi/coocaa-App-InstalLimit`，Release `coocaa`（2023-10-01），直链 `https://github.com/xisohi/coocaa-App-InstalLimit/releases/download/coocaa/coocaa-App-InstalLimit.apk`
+  - 4,014,298 字节，MD5 `05B3B643677097725271BB66C4B37EA1`，
+
+## 九、两套白名单（勿混淆）
+
+- **白名单管家**：`com.coocaa.guard` 维护，键名 `installer_whitelist`、`thirdapp_whitelist`、`sdialog_whitelist` 等；管 APK 能否装上/覆盖升级，加名单不需要 root。数据在 `/data`，恢复出厂/OTA/清数据会丢，需重装 guard 重新加回。
+- **自启/后台白名单**：SkyRMService（`com.skyworth.android.skyRMService`）策略；管已装 App 能否自启、会不会被杀，与上面那套是两回事。
+- 已固化成 `/system` 系统应用的当贝不受第三方安装白名单约束；其余普通第三方 App 安装/升级仍需在 guard 名单内。
