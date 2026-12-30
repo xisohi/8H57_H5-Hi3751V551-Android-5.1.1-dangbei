@@ -1,4 +1,4 @@
-# 创维 8H57_H5（Hi3751V551 / Android 5.1.1）root 与第三方桌面方案
+# 创维 8H57_H5（Hi3751V551 / Android 5.1.1）安装、固化第三方桌面方案
 
 设备：192.168.1.250:5555，product `Sky_V551_64bit_Q3A_2layer`，model `8H57_H5`，device `Hi3751V551`，arm64-v8a，内核 3.18.16_s5（2022-11-10 编译），SELinux Disabled。
 
